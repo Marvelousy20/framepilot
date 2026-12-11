@@ -97,7 +97,7 @@ export const faqs = [
 export const principles = [
   {
     title: "Accuracy",
-    body: "The picture should be able to answer the sentence it sits under. A wide of a station is not a picture of a locked door.",
+    body: "The picture should be able to answer the sentence it sits under. A finished skyline is not a picture of a tower still under cranes.",
   },
   {
     title: "Source accountability",
@@ -199,7 +199,7 @@ export const termsSections = [
     title: "This website",
     paragraphs: [
       `${brand.name} is a production workspace and a way to ask for a scoped documentary edit. The public pages explain the work. The workspace, when you are given access, keeps versions of the script, voiceover, guide, sources, reviews and delivery.`,
-      "The sample episode, The Station That Closed at Midnight, is fiction drawn for this site. It is not a customer, and the frames are original storyboards.",
+      "The sample episode, Inside the World's Most Extraordinary Cities, is fiction made for this site. It is not a customer, and the frames are original illustrations, not archive footage.",
     ],
   },
   {

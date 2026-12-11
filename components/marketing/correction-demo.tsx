@@ -19,8 +19,8 @@ export function CorrectionDemo() {
       <div className="flex flex-wrap gap-2 border-b border-viewer-border px-4 py-3">
         {(
           [
-            ["v1", "Wide, as first cut"],
-            ["v2", "Entrance, after approval"],
+            ["v1", "Aerial, as first cut"],
+            ["v2", "Quay, after approval"],
           ] as const
         ).map(([id, label]) => (
           <button

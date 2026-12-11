@@ -5,7 +5,7 @@ import { Container, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Sample project",
-  description: "An illustrative documentary opening, The Station That Closed at Midnight, with guide rows, evidence and a note at 00:07.",
+  description: "An illustrative documentary opening, Inside the World's Most Extraordinary Cities, with guide rows, evidence and a note at 00:07.",
   alternates: { canonical: "/sample" },
 };
 
@@ -16,19 +16,19 @@ export default function SamplePage() {
       <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">{sampleEpisode.title}</h1>
       <p className="mt-6 max-w-[62ch] text-lg text-muted">{sampleEpisode.summary}</p>
       <p className="mt-4 max-w-[62ch] text-muted">
-        There is no clip. The frames are original storyboards. Select a row, then compare cut v1 with cut v2. The note at 00:07 stays on the first cut.
+        There is no clip. These stills were made for this illustration. They are not a customer&apos;s footage. Select a row, then compare cut v1 with cut v2. The note at 00:07 stays on the first cut.
       </p>
       <div className="mt-10">
         <SampleDesk />
       </div>
       <div className="mt-12 grid gap-8 border-t border-border pt-10 md:grid-cols-3">
         <div>
-          <h2 className="text-lg tracking-tight">Same station</h2>
-          <p className="mt-2 text-muted">Brick, a round clock at midnight, one lamp, and a paper notice. The board lists fictional towns.</p>
+          <h2 className="text-lg tracking-tight">Same night</h2>
+          <p className="mt-2 text-muted">Blue hour on one river, an unfinished tower in cranes, and a coast of city lights.</p>
         </div>
         <div>
           <h2 className="text-lg tracking-tight">Evidence is not clearance</h2>
-          <p className="mt-2 text-muted">The entrance can be accepted for the illustration and still read “Evidence recorded”. It never flips to permission confirmed on its own.</p>
+          <p className="mt-2 text-muted">The quay can be accepted for the illustration and still read “Evidence recorded”. It never flips to permission confirmed on its own.</p>
         </div>
         <div>
           <h2 className="text-lg tracking-tight">Versions stay put</h2>

@@ -1,4 +1,4 @@
-export type SampleFrame = "wide" | "entrance" | "board";
+export type SampleFrame = "aerial" | "river" | "coast";
 
 export type SampleEvidenceState =
   | "unknown"
@@ -15,6 +15,7 @@ export type SampleRow = {
   instruction: string;
   frame: SampleFrame;
   proposal?: SampleFrame;
+  proposalNote?: string;
   shotType: string;
   decision: string;
   evidence: {
@@ -40,17 +41,17 @@ export type SampleCut = {
   approval?: string;
 };
 
-const wideEvidence = {
+const aerialEvidence = {
   provider: "scenefloww illustration",
-  reference: "Original storyboard, wide night exterior",
-  terms: "Drawn for this sample. No third-party file.",
+  reference: "Original still, river of finished glass",
+  terms: "Made for this sample. No third-party file.",
   state: "evidence-recorded" as const,
   detail: "The source is recorded. That record is not a broadcast clearance.",
 };
 
-const boardEvidence = {
+const coastEvidence = {
   provider: "None",
-  reference: "Fictional departure board",
+  reference: "Fictional night coast",
   terms: "No archive was consulted.",
   state: "unknown" as const,
   detail: "There is no source to review. Unknown is not a clearance.",
@@ -60,25 +61,29 @@ const sharedFirst: SampleRow = {
   id: "R01",
   inMs: 0,
   outMs: 6000,
-  narration: "By the last winter timetable, the last train had already gone.",
-  instruction: "Wide night exterior. Brick station, round clock at midnight, one platform lamp.",
-  frame: "wide",
-  shotType: "Still",
+  narration: "Before dawn, the river held a city of finished glass.",
+  instruction: "Elevated view down the river. Finished towers only. No cranes in frame.",
+  frame: "aerial",
+  shotType: "Aerial",
   decision: "Selected",
-  evidence: wideEvidence,
+  evidence: aerialEvidence,
 };
 
 const sharedLast: SampleRow = {
   id: "R03",
   inMs: 12000,
   outMs: 18000,
-  narration: "Inside, the departure board still listed towns nobody was travelling to.",
-  instruction: "Departure board in the dark concourse. Town names are fictional.",
-  frame: "board",
-  shotType: "Still",
+  narration: "The route that night was a chain of cities along one dark sea.",
+  instruction: "Night coast. City lights and open water. No labels, no map credit.",
+  frame: "coast",
+  shotType: "Aerial",
   decision: "Selected",
-  evidence: boardEvidence,
+  evidence: coastEvidence,
 };
+
+const craneLine = "Across the water, the new tower was still a cage of cranes.";
+const craneNote =
+  "At 00:07 the narration is on the cranes. The finished river does not show them. Replace it with the quay before this beat stays.";
 
 export const sampleCuts: SampleCut[] = [
   {
@@ -90,25 +95,27 @@ export const sampleCuts: SampleCut[] = [
         id: "R02",
         inMs: 6000,
         outMs: 12000,
-        narration: "The doors were locked. A paper notice curled against the glass.",
-        instruction: "Hold the wide. Proposed replacement: the locked entrance and the notice.",
-        frame: "wide",
-        proposal: "entrance",
-        shotType: "Still",
+        narration: craneLine,
+        instruction: "Hold the finished river. Proposed replacement: the quay, the unfinished tower, and the cranes.",
+        frame: "aerial",
+        proposal: "river",
+        proposalNote: "Proposed replacement: the quay and the cranes. The selected frame on Cut v1 is the finished river.",
+        shotType: "Aerial",
         decision: "Proposed",
         evidence: {
           provider: "scenefloww illustration",
-          reference: "Wide held over a line about the doors",
-          terms: "Original storyboard. Editorial match is still open.",
+          reference: "Finished river held over a line about cranes",
+          terms: "Original still. Editorial match is still open.",
           state: "review-needed",
-          detail: "The line names locked doors. The wide does not show them. Evidence of a better frame is not permission, and the picture has not been accepted.",
+          detail:
+            "The line names a cage of cranes. The finished river does not show them. Evidence of a better frame is not permission, and the picture has not been accepted.",
         },
       },
       sharedLast,
     ],
     note: {
       atMs: 7000,
-      body: "At 00:07 the narration is on the locked doors. The wide does not show them. Replace it with the entrance before this beat stays.",
+      body: craneNote,
       state: "open",
       assignee: "Editor (illustrative)",
     },
@@ -122,24 +129,24 @@ export const sampleCuts: SampleCut[] = [
         id: "R02",
         inMs: 6000,
         outMs: 12000,
-        narration: "The doors were locked. A paper notice curled against the glass.",
-        instruction: "Entrance storyboard: locked double doors, paper notice, the same clock and lamp.",
-        frame: "entrance",
-        shotType: "Still",
+        narration: craneLine,
+        instruction: "From the quay: the unfinished glass tower and the cranes over the same water.",
+        frame: "river",
+        shotType: "Street",
         decision: "Selected",
         evidence: {
           provider: "scenefloww illustration",
-          reference: "Original entrance storyboard",
-          terms: "Drawn for this sample. No external rights holder.",
+          reference: "Original quay still",
+          terms: "Made for this sample. No external rights holder.",
           state: "evidence-recorded",
-          detail: "The entrance was accepted for this illustration. The record still says evidence recorded, not permission confirmed.",
+          detail: "The quay was accepted for this illustration. The record still says evidence recorded, not permission confirmed.",
         },
       },
       sharedLast,
     ],
     note: {
       atMs: 7000,
-      body: "At 00:07 the narration is on the locked doors. The wide does not show them. Replace it with the entrance before this beat stays.",
+      body: craneNote,
       state: "resolved",
       assignee: "Editor (illustrative)",
       resolution: "Resolved on cut v2 by the illustrative approver. The note stays attached to v1 at 00:07.",
@@ -149,8 +156,8 @@ export const sampleCuts: SampleCut[] = [
 ];
 
 export const sampleEpisode = {
-  title: "The Station That Closed at Midnight",
+  title: "Inside the World's Most Extraordinary Cities",
   label: "Illustrative project",
   summary:
-    "A fictional opening, drawn for this site. It is not a customer film, not a case study, and not archive footage.",
+    "A fictional opening, made for this site. It is not a customer film, not a case study, and not archive footage.",
 };

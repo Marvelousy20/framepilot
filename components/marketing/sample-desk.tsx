@@ -111,11 +111,7 @@ export function SampleDesk({ variant = "full" }: { variant?: "hero" | "full" }) 
           <p className="font-mono text-[12px] text-viewer-accent">{formatTimecode(row.inMs)}</p>
           <p className="mt-2 text-[18px] leading-7">{row.narration}</p>
           <p className="mt-3 text-[14px] leading-6 text-viewer-muted">{row.instruction}</p>
-          {row.proposal ? (
-            <p className="mt-3 text-[14px] leading-6 text-viewer-muted">
-              Proposed replacement: the entrance storyboard. The selected frame on {cut.label} is the {row.frame === "wide" ? "wide" : "entrance"}.
-            </p>
-          ) : null}
+          {row.proposalNote ? <p className="mt-3 text-[14px] leading-6 text-viewer-muted">{row.proposalNote}</p> : null}
         </div>
         <div className="space-y-3 text-[14px] leading-6">
           <StatusLabel tone={assetTone(row.evidence.state)}>{assetStateLabel[row.evidence.state]}</StatusLabel>

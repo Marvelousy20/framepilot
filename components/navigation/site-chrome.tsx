@@ -106,7 +106,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Wordmark />
           <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted">
-            A production record for documentary teams. The station episode on this site is an illustration, not a client.
+            A production record for documentary teams. The cities opening on this site is an illustration, not a client.
           </p>
           <p className="mt-3">
             <a className="text-[14px] text-foreground underline decoration-border underline-offset-4" href={`mailto:${brand.email}`}>

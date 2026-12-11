@@ -44,7 +44,7 @@ export default function HomePage() {
           <SectionRule index="01" label="The same opening, three jobs" />
           <div className="grid gap-px bg-border md:grid-cols-3">
             {[
-              ["Plan the edit", "The line about locked doors sits on a timed row, with the picture that should carry it."],
+              ["Plan the edit", "The line about the cranes sits on a timed row, with the picture that should carry it."],
               ["Track the footage", "Each frame keeps a source note. Evidence recorded stays separate from permission confirmed."],
               ["Approve the cut", "The note at 00:07 stays on cut v1. Cut v2 records the resolution and the approval."],
             ].map(([title, body]) => (
@@ -88,8 +88,8 @@ export default function HomePage() {
 
       <section className="border-t border-border">
         <Container className="py-16 md:py-28">
-          <SectionHeading index="03" eyebrow="00:07" title="The line says the doors were locked. The wide does not show them.">
-            This is the fictional opening, The Station That Closed at Midnight. Switch the cut. The note does not move, and the source state does not turn green because someone preferred the entrance.
+          <SectionHeading index="03" eyebrow="00:07" title="The line says the tower is still a cage of cranes. The aerial does not show them.">
+            This is the fictional opening, Inside the World&apos;s Most Extraordinary Cities. Switch the cut. The note does not move, and the source state does not turn green because someone preferred the quay.
           </SectionHeading>
           <div className="mt-10">
             <CorrectionDemo />

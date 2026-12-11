@@ -30,7 +30,7 @@ async function Projects() {
       </div>
       {projects.length === 0 ? (
         <EmptyState title="No projects yet.">
-          Create the first one with the episode title. The sample station film is not stored here.
+          Create the first one with the episode title. The sample cities film is not stored here.
         </EmptyState>
       ) : (
         <ul className="divide-y divide-border border-y border-border">
