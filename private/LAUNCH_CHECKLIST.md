@@ -1,0 +1,39 @@
+# Launch checklist
+
+This file is private. Do not publish it, and do not treat the public site as ready for paid work until the items below are decided.
+
+## Operator facts still unpublished
+
+- Legal name of the contracting party
+- Registered address and company number
+- Public email address and telephone, if any
+- Governing law and venue for disputes
+- Hosting region and backup location
+- Retention period for enquiries and project files
+- Named subprocessors, if any are later connected
+
+The public privacy policy and terms describe only what the software does today. They do not name an entity, a court, or a compliance certification.
+
+## This deployment
+
+- Enquiry and contact records are stored in SQLite at `data/ledger.sqlite`. They are not emailed.
+- Someone has to read `/staff/queue` and reply. The site does not send mail.
+- Sign-in appears only when `STAFF_EMAIL` and `STAFF_PASSWORD` (10 characters or more) are set. The first successful sign-in creates the owner. See `env.example`. Do not commit `.env.local`.
+- `SESSION_SECRET` should be set in production. If it is missing, a secret is written under `data/`.
+- Set `NEXT_PUBLIC_SITE_URL` before a public deployment so canonical URLs are not localhost.
+- Uploads are limited to 32 MB and stored on the local disk. There is no private object storage and no resumable upload.
+- ffprobe is not installed here, so duration, frame rate, dimensions and codec are not measured. The interface says so.
+- No transcription provider and no language model are connected. The workspace does not invent timings or citations.
+- There is no payment or subscription checkout. Fees stay in a written scope.
+- Passwords are hashed with scrypt. Session tokens are stored as hashes. Media links expire after 15 minutes and can be refreshed by a project member.
+- SQLite is a single-server store. It is not a substitute for hosted Postgres, backups, or a worker queue.
+- Do not upload private channel material, including any uncleared Fortune Trail footage. The public sample is an original fictional storyboard.
+- The documentary 1440 preset matches the internal long-form documentary delivery shape (2560×1440, H.264, AAC, 30 fps, 3–6 second beats, chapter card in the first ten minutes). The public site does not name an internal pilot channel.
+
+## Before calling this a production launch
+
+- Confirm the unpublished operator facts and update the privacy and terms pages to match.
+- Move the database and media to private hosted storage.
+- Install ffprobe on the worker, not in the request process.
+- Connect outbound mail only after naming the provider in the privacy policy.
+- Watch the queue, or do not invite the public to send enquiries.
