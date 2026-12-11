@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Circle } from "lucide-react";
 import type { ReactNode } from "react";
+import { brand } from "@/config/brand";
 import { cn } from "@/lib/cn";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
@@ -10,10 +11,12 @@ export function Container({ children, className }: { children: ReactNode; classN
 export function Wordmark({ inverted = false }: { inverted?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 font-medium tracking-tight", inverted && "text-viewer-foreground")}>
-      <svg aria-hidden width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <path d="M2 2h5M2 2v5M16 2h-5M16 2v5M2 16h5M2 16v-5M16 16h-5M16 16v-5" stroke="currentColor" strokeWidth="1.4" />
+      <svg aria-hidden width="18" height="18" viewBox="0 0 32 32">
+        <rect x="5" y="6" width="15" height="4.5" rx="1.2" fill="currentColor" />
+        <rect x="12" y="13.75" width="15" height="4.5" rx="1.2" fill="currentColor" />
+        <rect x="5" y="21.5" width="15" height="4.5" rx="1.2" fill="currentColor" />
       </svg>
-      Cut Ledger
+      {brand.name}
     </span>
   );
 }

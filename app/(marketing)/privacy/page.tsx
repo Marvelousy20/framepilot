@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { brand } from "@/config/brand";
 import { privacySections } from "@/config/content";
 import { LegalDocument } from "@/components/marketing/legal-document";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How Cut Ledger stores enquiry details, project files, sessions and theme preferences.",
+  description: `How ${brand.name} stores enquiry details, project files, sessions and theme preferences.`,
   alternates: { canonical: "/privacy" },
 };
 

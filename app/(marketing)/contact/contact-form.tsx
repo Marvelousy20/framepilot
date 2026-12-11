@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useId } from "react";
+import { brand } from "@/config/brand";
 import { submitContact } from "@/lib/actions/public";
 import { idleState } from "@/lib/action-state";
 import { enquiryCategories } from "@/lib/validation";
@@ -24,7 +25,7 @@ export function ContactForm() {
         <p className="font-mono text-[12px] text-muted">{state.duplicate ? "Already on file" : "Recorded"}</p>
         <p className="mt-3 font-mono text-3xl tracking-tight">{state.reference}</p>
         <p className="mt-4 text-muted">
-          {state.message} Quote this reference if you write again. A person reads the queue and replies to the email address you gave. There is no published response time.
+          {state.message} Quote this reference if you write again. A person at {brand.email} replies to the email address you gave. There is no published response time.
         </p>
       </div>
     );

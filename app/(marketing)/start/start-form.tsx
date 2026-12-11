@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useId, useState } from "react";
+import { brand } from "@/config/brand";
 import { submitIntake } from "@/lib/actions/public";
 import { idleState } from "@/lib/action-state";
 import { deliveryFormats, runtimeBands, scriptReadinessOptions, voReadinessOptions } from "@/lib/validation";
@@ -29,7 +30,7 @@ export function StartForm() {
         <p className="font-mono text-[12px] text-muted">{state.duplicate ? "Already on file" : "Recorded"}</p>
         <p className="mt-3 font-mono text-3xl tracking-tight">{state.reference}</p>
         <p className="mt-4 max-w-[52ch] text-muted">
-          {state.message} Keep the reference. A producer will reply to the email address you entered with scope, fee and timeline. This page does not say how soon. Script support, if you asked for it, is quoted separately from the pilot.
+          {state.message} Keep the reference. A producer at {brand.email} will reply to the email address you entered with scope, fee and timeline. This page does not say how soon. Script support, if you asked for it, is quoted separately from the pilot.
         </p>
       </div>
     );

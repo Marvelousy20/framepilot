@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { brand } from "@/config/brand";
 import { principles } from "@/config/content";
 import { Arrow, Button, Container, SectionHeading } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Cut Ledger keeps documentary production in one versioned record so the picture can answer the sentence it sits under.",
+  description: `${brand.name} keeps documentary production in one versioned record so the picture can answer the sentence it sits under.`,
   alternates: { canonical: "/about" },
 };
 
@@ -18,7 +19,7 @@ export default function AboutPage() {
         </h1>
         <div className="mt-10 grid gap-8 md:grid-cols-12">
           <p className="md:col-span-6 text-lg leading-8">
-            Cut Ledger is for a channel owner who already has an editor, and for a small team running more than one channel. It is the place a locked script, a voiceover, a shot plan, a source and an approval can live together.
+            {brand.name} is for a channel owner who already has an editor, and for a small team running more than one channel. It is the place a locked script, a voiceover, a shot plan, a source and an approval can live together.
           </p>
           <p className="md:col-span-5 md:col-start-8 text-muted">
             The work usually breaks in the handoff. The words, the read, the pictures and the notes drift apart. When the opening changes, the old comment still points at the old frame. The mission is to make that record dependable, so an episode can be traced from the approved sentence to the delivered file.

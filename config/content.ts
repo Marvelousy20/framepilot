@@ -70,7 +70,7 @@ export const faqs = [
   {
     question: "Will you clear the footage?",
     answer:
-      "No. The ledger can store where a shot came from and what a person decided. Evidence recorded is not permission to use it. Unresolved rights block a release until a responsible reviewer replaces the shot or confirms the permission.",
+      "No. The workspace can store where a shot came from and what a person decided. Evidence recorded is not permission to use it. Unresolved rights block a release until a responsible reviewer replaces the shot or confirms the permission.",
   },
   {
     question: "What does a pilot cost?",
@@ -128,7 +128,7 @@ export const privacySections = [
     paragraphs: [
       "The Start a project form stores your name, email address, channel URL, runtime band, desired date, script readiness, voiceover readiness, project goal, delivery format, and any optional context you type. It can also store a request for separately scoped script support.",
       "The contact form stores your name, email address, an optional channel or company, an enquiry category, a subject and a message.",
-      "Those records are written to the application database so a producer can read them in a private queue. The site does not send the form to an email provider, an analytics service, or a model. You are shown a reference when the record is saved. A producer replies to the email address you entered. The page does not promise how soon.",
+      `Those records are written to the application database so a producer can read them for ${brand.email}. The site does not hand the form to an email provider, an analytics service, or a model. You are shown a reference when the record is saved. A producer replies from ${brand.email} to the email address you entered. The page does not promise how soon.`,
       "A hash of the network address is stored with the record and used to limit repeated submissions. The address itself is not stored. The same enquiry sent again within ten minutes returns the original reference instead of creating a second record.",
       "Do not put a full script, a voiceover, or footage in these forms. Those files are exchanged only after scope is agreed.",
     ],
@@ -180,7 +180,7 @@ export const privacySections = [
     id: "requests",
     title: "Access, correction and deletion requests",
     paragraphs: [
-      "Use the contact form. Include the enquiry reference if you have one, and say whether you want a copy, a correction or deletion. There is no separate privacy inbox published on this site.",
+      `Write to ${brand.email}, or use the contact form. Include the enquiry reference if you have one, and say whether you want a copy, a correction or deletion.`,
       "Workspace members can correct project text they are allowed to edit. Password resets are issued by an owner as a new temporary password.",
     ],
   },
@@ -206,7 +206,7 @@ export const termsSections = [
     id: "enquiries",
     title: "Enquiries are not orders",
     paragraphs: [
-      "Sending the start form or the contact form records a request. It does not create a contract, reserve a date, or incur a fee. A producer replies to the email address you entered with a scope. Work starts when that scope is agreed in writing.",
+      `Sending the start form or the contact form records a request. It does not create a contract, reserve a date, or incur a fee. A producer replies from ${brand.email} to the email address you entered with a scope. Work starts when that scope is agreed in writing.`,
       "The desired date you enter is a target. It is not a confirmed delivery date.",
     ],
   },

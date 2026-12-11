@@ -5,6 +5,7 @@ import { removeContact, removeIntake } from "@/lib/actions/public";
 import { canReadQueue } from "@/lib/authz";
 import { listContacts, listIntakes } from "@/lib/enquiries";
 import { labelFor, deliveryFormats, enquiryCategories, runtimeBands, scriptReadinessOptions, voReadinessOptions } from "@/lib/validation";
+import { brand } from "@/config/brand";
 import { requireUser } from "@/lib/session";
 import Link from "next/link";
 
@@ -28,7 +29,7 @@ async function Queue() {
     <main id="main" className="mx-auto max-w-5xl px-4 py-8">
       <p className="text-[14px]"><Link href="/app/projects">Back to projects</Link></p>
       <h1 className="mt-4 text-3xl tracking-tight">Intake queue</h1>
-      <p className="mt-2 text-[15px] text-muted">These rows are stored on this server. No email is sent when they arrive. Deleting a row removes it.</p>
+      <p className="mt-2 text-[15px] text-muted">These rows are the messages for {brand.email}. They are stored on this server. This server does not relay them to a mailbox, so the queue is where they are read. Deleting a row removes it.</p>
       <h2 className="mt-10 text-xl">Project requests</h2>
       <ul className="mt-4 space-y-6">
         {intakes.length === 0 ? <li className="text-muted">No project requests.</li> : null}

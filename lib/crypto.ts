@@ -16,7 +16,7 @@ export function createReference(date = new Date()) {
   const bytes = randomBytes(5);
   let code = "";
   for (const byte of bytes) code += alphabet[byte % alphabet.length];
-  return `CL-${date.getUTCFullYear()}-${code}`;
+  return `SF-${date.getUTCFullYear()}-${code}`;
 }
 
 export function temporaryPassword() {

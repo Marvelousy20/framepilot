@@ -41,7 +41,7 @@ export type SampleCut = {
 };
 
 const wideEvidence = {
-  provider: "Cut Ledger illustration",
+  provider: "scenefloww illustration",
   reference: "Original storyboard, wide night exterior",
   terms: "Drawn for this sample. No third-party file.",
   state: "evidence-recorded" as const,
@@ -97,7 +97,7 @@ export const sampleCuts: SampleCut[] = [
         shotType: "Still",
         decision: "Proposed",
         evidence: {
-          provider: "Cut Ledger illustration",
+          provider: "scenefloww illustration",
           reference: "Wide held over a line about the doors",
           terms: "Original storyboard. Editorial match is still open.",
           state: "review-needed",
@@ -128,11 +128,11 @@ export const sampleCuts: SampleCut[] = [
         shotType: "Still",
         decision: "Selected",
         evidence: {
-          provider: "Cut Ledger illustration",
+          provider: "scenefloww illustration",
           reference: "Original entrance storyboard",
           terms: "Drawn for this sample. No external rights holder.",
           state: "evidence-recorded",
-          detail: "The entrance was accepted for this illustration. The ledger still says evidence recorded, not permission confirmed.",
+          detail: "The entrance was accepted for this illustration. The record still says evidence recorded, not permission confirmed.",
         },
       },
       sharedLast,

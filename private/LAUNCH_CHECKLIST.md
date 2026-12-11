@@ -6,7 +6,7 @@ This file is private. Do not publish it, and do not treat the public site as rea
 
 - Legal name of the contracting party
 - Registered address and company number
-- Public email address and telephone, if any
+- Telephone, if any. The public email is support@scenefloww.com.
 - Governing law and venue for disputes
 - Hosting region and backup location
 - Retention period for enquiries and project files
@@ -16,8 +16,8 @@ The public privacy policy and terms describe only what the software does today. 
 
 ## This deployment
 
-- Enquiry and contact records are stored in SQLite at `data/ledger.sqlite`. They are not emailed.
-- Someone has to read `/staff/queue` and reply. The site does not send mail.
+- The published address is support@scenefloww.com. Enquiry and contact records are stored in SQLite at `data/ledger.sqlite`. They are not relayed to that mailbox.
+- Someone has to read `/staff/queue` and reply from support@scenefloww.com. The site does not send mail.
 - Sign-in appears only when `STAFF_EMAIL` and `STAFF_PASSWORD` (10 characters or more) are set. The first successful sign-in creates the owner. See `env.example`. Do not commit `.env.local`.
 - `SESSION_SECRET` should be set in production. If it is missing, a secret is written under `data/`.
 - Set `NEXT_PUBLIC_SITE_URL` before a public deployment so canonical URLs are not localhost.

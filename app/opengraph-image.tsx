@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { brand } from "@/config/brand";
 
-export const alt = "Cut Ledger. From approved script to finished documentary.";
+export const alt = `${brand.name}. From approved script to finished documentary.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +20,7 @@ export default function OpenGraphImage() {
           padding: "72px",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28 }}>Cut Ledger</div>
+        <div style={{ display: "flex", fontSize: 28 }}>{brand.name}</div>
         <div style={{ display: "flex", fontSize: 68, lineHeight: 1.02, letterSpacing: "-0.04em", maxWidth: 900 }}>
           From approved script to finished documentary.
         </div>

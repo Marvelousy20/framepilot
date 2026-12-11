@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { brand } from "@/config/brand";
 import { requireUser } from "@/lib/session";
 
 export const instant = false;
@@ -11,7 +12,7 @@ export default async function SettingsPage() {
       <h1 className="text-3xl tracking-tight">Settings</h1>
       <p className="mt-4">Signed in as {user.name}, {user.email}.</p>
       <p className="mt-4 text-[15px] text-muted">
-        People are invited from a project overview. Transcription, model suggestions, outbound email and object storage are not connected on this server. Uploads stop at 32 MB. ffprobe, if missing, leaves duration and codec unmeasured.
+        People are invited from a project overview. Public enquiries are addressed to {brand.email} and read from the intake queue. This server does not relay them through a mail provider. Transcription, model suggestions and object storage are not connected. Uploads stop at 32 MB. ffprobe, if missing, leaves duration and codec unmeasured.
       </p>
     </div>
   );

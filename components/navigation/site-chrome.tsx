@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { brand } from "@/config/brand";
 import { primaryNav } from "@/config/navigation";
 import { ThemeToggle } from "@/components/navigation/theme-toggle";
 import { Arrow, Button, Wordmark } from "@/components/ui/primitives";
@@ -13,7 +14,7 @@ export function SiteHeader({ signInEnabled }: { signInEnabled: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex min-h-16 max-w-[1320px] items-center gap-4 px-5 md:px-10 xl:px-20">
-        <Link href="/" className="mr-auto text-[15px]" aria-label="Cut Ledger, home">
+        <Link href="/" className="mr-auto text-[15px]" aria-label={`${brand.name}, home`}>
           <Wordmark />
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
@@ -106,6 +107,11 @@ export function SiteFooter() {
           <Wordmark />
           <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted">
             A production record for documentary teams. The station episode on this site is an illustration, not a client.
+          </p>
+          <p className="mt-3">
+            <a className="text-[14px] text-foreground underline decoration-border underline-offset-4" href={`mailto:${brand.email}`}>
+              {brand.email}
+            </a>
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-3 md:col-span-7 md:grid-cols-3">

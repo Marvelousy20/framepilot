@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { brand } from "@/config/brand";
 import { workflowSteps } from "@/config/content";
 import { Container, SectionHeading, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Workflow",
-  description: "How a Cut Ledger episode moves from intake and a locked script to a reviewed cut and delivery.",
+  description: `How a ${brand.name} episode moves from intake and a locked script to a reviewed cut and delivery.`,
   alternates: { canonical: "/workflow" },
 };
 
