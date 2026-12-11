@@ -29,8 +29,8 @@ async function Shell({ children }: { children: ReactNode }) {
         </Link>
         <nav aria-label="Workspace" className="flex items-center gap-4 text-[14px]">
           <Link href="/app/projects">Projects</Link>
-          {queue ? <Link href="/staff/queue">Intake queue</Link> : null}
-          <Link href="/app/settings">Settings</Link>
+          {queue ? <Link href="/staff/queue">Messages</Link> : null}
+          <Link href="/app/settings">Account</Link>
         </nav>
         <ThemeToggle />
         <p className="hidden text-[13px] text-muted lg:block">{user.email}</p>

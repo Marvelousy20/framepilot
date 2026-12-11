@@ -14,6 +14,7 @@ import {
 } from "./workflow";
 import { can, projectRole, requireCapability, type Role } from "./authz";
 import { workspaceForUser } from "./accounts";
+import { assertProjectCapacity } from "./billing";
 
 export const presets = ["doc-1440", "hd-1080", "uhd-2160", "agreed-later"] as const;
 export const shotTypes = ["archive", "still", "document", "map", "stock", "approved-graphic"] as const;
@@ -46,6 +47,7 @@ export function createProject(userId: string, title: string) {
   if (!workspace || (workspace.role !== "owner" && workspace.role !== "admin")) {
     throw new ActionError("Only the workspace owner can open a project.");
   }
+  assertProjectCapacity(workspace.workspace_id);
   const clean = title.trim();
   if (clean.length < 2 || clean.length > 160) throw new ActionError("Enter a project title.");
   const id = createId("prj");

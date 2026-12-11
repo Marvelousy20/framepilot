@@ -7,8 +7,9 @@ import { sha256 } from "@/lib/crypto";
 import { consumeRateLimit, deleteContact, deleteIntake, recordContact, recordIntake } from "@/lib/enquiries";
 import { ActionError } from "@/lib/errors";
 import { idleState, type ActionState } from "@/lib/action-state";
+import { registerAccount } from "@/lib/accounts";
 import { safeNext, signInWithPassword, signOut } from "@/lib/session";
-import { readContact, readIntake, validateContact, validateIntake } from "@/lib/validation";
+import { readContact, readIntake, readSignUp, validateContact, validateIntake, validateSignUp } from "@/lib/validation";
 
 async function networkHash() {
   const headerStore = await headers();
@@ -56,6 +57,29 @@ export async function submitContact(_prev: ActionState = idleState, formData: Fo
     duplicate: saved.duplicate,
     message: saved.duplicate ? "This message was already recorded." : "Your message is recorded.",
   };
+}
+
+export async function signUpAction(_prev: ActionState = idleState, formData: FormData): Promise<ActionState> {
+  const input = readSignUp(formData);
+  const errors = validateSignUp(input);
+  if (Object.keys(errors).length > 0) {
+    return { status: "error", errors, formError: errors.form ?? "Check the highlighted fields and try again." };
+  }
+  const ipHash = await networkHash();
+  if (!consumeRateLimit(`signup:${ipHash}`, 8, 60 * 60 * 1000)) {
+    return { status: "error", formError: "Too many attempts from this network. Wait and try again. Your answers are still in the form." };
+  }
+  try {
+    await registerAccount({ name: input.name, email: input.email, password: input.password });
+  } catch (error) {
+    if (error instanceof ActionError) return { status: "error", formError: error.message };
+    throw error;
+  }
+  const user = await signInWithPassword(input.email, input.password);
+  if (!user) {
+    return { status: "error", formError: "The account was created, but sign-in did not complete. Use the sign-in page." };
+  }
+  redirect("/app/projects");
 }
 
 export async function signInAction(_prev: ActionState = idleState, formData: FormData): Promise<ActionState> {

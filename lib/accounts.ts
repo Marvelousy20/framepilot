@@ -1,3 +1,4 @@
+import { assertCollaboratorCapacity } from "./billing";
 import { createId, hashPassword, sha256, temporaryPassword, verifyPassword } from "./crypto";
 import { one, run, transaction } from "./db";
 import { ActionError, nowIso } from "./errors";
@@ -29,21 +30,32 @@ export function staffConfigured() {
   return Boolean(email && password.length >= 10);
 }
 
-export async function createOwnerAccount(email: string, password: string, name: string) {
+export async function createOwnerAccount(
+  email: string,
+  password: string,
+  name: string,
+  options?: { staff?: boolean; workspaceName?: string },
+) {
   const passwordHash = await hashPassword(password);
   const userId = createId("usr");
   const workspaceId = createId("ws");
   const createdAt = nowIso();
   transaction(() => {
     run(
-      "INSERT INTO users (id, email, name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)",
+      "INSERT INTO users (id, email, name, password_hash, is_staff, created_at) VALUES (?, ?, ?, ?, ?, ?)",
       userId,
       email,
       name,
       passwordHash,
+      options?.staff ? 1 : 0,
       createdAt,
     );
-    run("INSERT INTO workspaces (id, name, created_at) VALUES (?, ?, ?)", workspaceId, "Production", createdAt);
+    run(
+      "INSERT INTO workspaces (id, name, created_at) VALUES (?, ?, ?)",
+      workspaceId,
+      options?.workspaceName ?? "Production",
+      createdAt,
+    );
     run(
       "INSERT INTO memberships (workspace_id, user_id, role, created_at) VALUES (?, ?, 'owner', ?)",
       workspaceId,
@@ -62,7 +74,7 @@ export async function authenticate(email: string, password: string) {
   if (!user && countUsers() === 0 && staffConfigured()) {
     const staffEmail = process.env.STAFF_EMAIL!.trim().toLowerCase();
     if (normalized === staffEmail && password === process.env.STAFF_PASSWORD) {
-      user = await createOwnerAccount(staffEmail, password, "Producer");
+      user = await createOwnerAccount(staffEmail, password, "Producer", { staff: true });
     }
   }
   if (!user) {
@@ -101,6 +113,17 @@ export function destroyToken(token: string) {
   run("DELETE FROM sessions WHERE token_hash = ?", sha256(token));
 }
 
+export async function registerAccount(input: { name: string; email: string; password: string }) {
+  const email = input.email.trim().toLowerCase();
+  if (findUserByEmail(email)) {
+    throw new ActionError("An account with that email already exists. Sign in instead.");
+  }
+  return createOwnerAccount(email, input.password, input.name.trim(), {
+    staff: false,
+    workspaceName: input.name.trim(),
+  });
+}
+
 export function workspaceForUser(userId: string) {
   return one<{ workspace_id: string; role: string }>(
     "SELECT workspace_id, role FROM memberships WHERE user_id = ? ORDER BY created_at ASC LIMIT 1",
@@ -119,6 +142,7 @@ export async function inviteToProject(input: {
   const createdAt = nowIso();
   const project = one<{ workspace_id: string }>("SELECT workspace_id FROM projects WHERE id = ?", input.projectId);
   if (!project) throw new ActionError("That project is not available.");
+  if (!existing) assertCollaboratorCapacity(project.workspace_id);
   if (existing) {
     transaction(() => {
       run(

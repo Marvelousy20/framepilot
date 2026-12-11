@@ -4,13 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { brand } from "@/config/brand";
-import { primaryNav } from "@/config/navigation";
+import { footerNav, primaryNav } from "@/config/navigation";
 import { ThemeToggle } from "@/components/navigation/theme-toggle";
 import { Arrow, Button, Wordmark } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
 import { usePathname } from "next/navigation";
 
-export function SiteHeader({ signInEnabled }: { signInEnabled: boolean }) {
+export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex min-h-16 max-w-[1320px] items-center gap-4 px-5 md:px-10 xl:px-20">
@@ -23,15 +23,19 @@ export function SiteHeader({ signInEnabled }: { signInEnabled: boolean }) {
         <div className="hidden md:block">
           <ThemeToggle />
         </div>
-        {signInEnabled ? (
-          <Link href="/staff/sign-in" className="hidden text-[14px] lg:inline">
+        {signedIn ? (
+          <Link href="/app/projects" className="hidden text-[14px] lg:inline">
+            Workspace
+          </Link>
+        ) : (
+          <Link href="/sign-in" className="hidden text-[14px] lg:inline">
             Sign in
           </Link>
-        ) : null}
-        <Button href="/start" className="hidden sm:inline-flex">
-          Start a project <Arrow />
+        )}
+        <Button href={signedIn ? "/app/projects" : "/sign-up"} className="hidden sm:inline-flex">
+          {signedIn ? "Open workspace" : "Get started"} <Arrow />
         </Button>
-        <MobileMenu signInEnabled={signInEnabled} />
+        <MobileMenu signedIn={signedIn} />
       </div>
     </header>
   );
@@ -59,7 +63,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function MobileMenu({ signInEnabled }: { signInEnabled: boolean }) {
+function MobileMenu({ signedIn }: { signedIn: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -85,13 +89,11 @@ function MobileMenu({ signInEnabled }: { signInEnabled: boolean }) {
           <ThemeToggle />
         </div>
         <div className="mt-6 flex flex-col gap-3">
-          {signInEnabled ? (
-            <Link href="/staff/sign-in" onClick={() => setOpen(false)}>
-              Sign in
-            </Link>
-          ) : null}
-          <Button href="/start" className="w-full">
-            Start a project <Arrow />
+          <Link href={signedIn ? "/app/projects" : "/sign-in"} onClick={() => setOpen(false)}>
+            {signedIn ? "Workspace" : "Sign in"}
+          </Link>
+          <Button href={signedIn ? "/app/projects" : "/sign-up"} className="w-full">
+            {signedIn ? "Open workspace" : "Get started"} <Arrow />
           </Button>
         </div>
       </div>
@@ -106,7 +108,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Wordmark />
           <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted">
-            A production record for documentary teams. The cities opening on this site is an illustration, not a client.
+            A workspace for documentary videos. The edit stays in your editing software. You publish.
           </p>
           <p className="mt-3">
             <a className="text-[14px] text-foreground underline decoration-border underline-offset-4" href={`mailto:${brand.email}`}>
@@ -115,17 +117,9 @@ export function SiteFooter() {
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-3 md:col-span-7 md:grid-cols-3">
-          {[
-            ["Workflow", "/workflow"],
-            ["Sample project", "/sample"],
-            ["About", "/about"],
-            ["Contact", "/contact"],
-            ["Start a project", "/start"],
-            ["Privacy", "/privacy"],
-            ["Terms", "/terms"],
-          ].map(([label, href]) => (
-            <Link key={href} href={href!} className="min-h-11 text-[14px] leading-[2.75rem]">
-              {label}
+          {footerNav.map((item) => (
+            <Link key={item.href} href={item.href} className="min-h-11 text-[14px] leading-[2.75rem]">
+              {item.label}
             </Link>
           ))}
         </nav>

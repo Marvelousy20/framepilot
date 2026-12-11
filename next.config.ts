@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "32mb",
     },
   },
+  async redirects() {
+    return [
+      { source: "/sample", destination: "/features", permanent: true },
+      { source: "/workflow", destination: "/how-it-works", permanent: true },
+      { source: "/start", destination: "/sign-up", permanent: true },
+      { source: "/staff/sign-in", destination: "/sign-in", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

@@ -1,13 +1,14 @@
 export const primaryNav = [
-  { href: "/workflow", label: "Workflow" },
-  { href: "/sample", label: "Sample project" },
+  { href: "/features", label: "Features" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
 export const footerNav = [
   ...primaryNav,
-  { href: "/start", label: "Start a project" },
+  { href: "/sign-up", label: "Get started" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ] as const;

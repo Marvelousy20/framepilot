@@ -123,7 +123,7 @@ test("intake validation keeps field errors", () => {
     name: "Ada Lovelace",
     email: "ada@example.com",
     organisation: "",
-    category: "project",
+    category: "product",
     subject: "Pilot",
     message: "We have an approved script and a voiceover.",
     companyWebsite: "",
@@ -146,6 +146,19 @@ test("project record keeps versions, blocks unclear assets, and refuses outsider
   const { resolveGrant, createGrant } = await import("../lib/media");
   const owner = await authenticate("owner@cutledger.test", "correct-horse");
   assert.ok(owner);
+  const { canReadQueue } = await import("../lib/authz");
+  const { registerAccount } = await import("../lib/accounts");
+  const { accessForUser } = await import("../lib/billing");
+  assert.equal(canReadQueue(owner.id), true);
+  assert.equal(accessForUser(owner.id).mode, "billing-offline");
+  const member = await registerAccount({
+    name: "Channel Owner",
+    email: "owner2@example.com",
+    password: "long-password",
+  });
+  assert.equal(canReadQueue(member.id), false);
+  assert.equal(accessForUser(member.id).mode, "billing-offline");
+  assert.ok(projects.createProject(member.id, "City essay"));
   const projectId = projects.createProject(owner.id, "Midnight station");
   projects.saveBrief(owner.id, projectId, {
     channelStyle: "Documentary",

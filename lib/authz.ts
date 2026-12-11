@@ -80,6 +80,14 @@ export function workspaceRole(userId: string) {
 }
 
 export function canReadQueue(userId: string) {
-  const role = workspaceRole(userId);
-  return role === "owner" || role === "admin";
+  const row = one<{ is_staff: number; role: string }>(
+    `SELECT users.is_staff AS is_staff, memberships.role AS role
+     FROM users JOIN memberships ON memberships.user_id = users.id
+     WHERE users.id = ?
+     ORDER BY memberships.created_at ASC
+     LIMIT 1`,
+    userId,
+  );
+  if (!row || row.is_staff !== 1) return false;
+  return row.role === "owner" || row.role === "admin";
 }

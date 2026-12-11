@@ -28,8 +28,8 @@ export const deliveryFormats = [
 ] as const;
 
 export const enquiryCategories = [
-  { value: "project", label: "Project" },
-  { value: "workspace", label: "Workspace" },
+  { value: "product", label: "Product" },
+  { value: "billing", label: "Billing" },
   { value: "support", label: "Support" },
   { value: "partnership", label: "Partnership" },
   { value: "other", label: "Other" },
@@ -148,4 +148,34 @@ export function isHttpUrl(value: string) {
 
 export function labelFor(options: readonly { value: string; label: string }[], value: string) {
   return options.find((option) => option.value === value)?.label ?? value;
+}
+
+export type SignUpInput = {
+  name: string;
+  email: string;
+  password: string;
+  passwordConfirm: string;
+  companyWebsite: string;
+};
+
+export function readSignUp(formData: FormData): SignUpInput {
+  return {
+    name: clean(formData.get("name")),
+    email: clean(formData.get("email")).toLowerCase(),
+    password: typeof formData.get("password") === "string" ? String(formData.get("password")) : "",
+    passwordConfirm: typeof formData.get("passwordConfirm") === "string" ? String(formData.get("passwordConfirm")) : "",
+    companyWebsite: clean(formData.get("companyWebsite")),
+  };
+}
+
+export function validateSignUp(input: SignUpInput): FieldErrors {
+  const errors: FieldErrors = {};
+  if (input.companyWebsite) errors.form = "This submission could not be accepted.";
+  if (input.name.length < 2 || input.name.length > 80) errors.name = "Enter your name.";
+  if (!emailPattern.test(input.email) || input.email.length > 200) errors.email = "Enter a valid email address.";
+  if (input.password.length < 10 || input.password.length > 200) {
+    errors.password = "Use a password of at least 10 characters.";
+  }
+  if (input.password !== input.passwordConfirm) errors.passwordConfirm = "Enter the same password again.";
+  return errors;
 }

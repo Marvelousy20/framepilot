@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS users (
   email TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
   password_hash TEXT NOT NULL,
+  is_staff INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS sessions (
@@ -327,6 +328,17 @@ CREATE TABLE IF NOT EXISTS audit_events (
   target_id TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL UNIQUE REFERENCES workspaces(id) ON DELETE CASCADE,
+  plan_id TEXT NOT NULL,
+  interval TEXT NOT NULL,
+  status TEXT NOT NULL,
+  provider TEXT NOT NULL,
+  provider_ref TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
 `;
 
 export function databasePath() {
@@ -341,12 +353,27 @@ export function getDb() {
     db.exec(schema);
     globalForDb.ledgerDb = db;
   }
+  migrate(globalForDb.ledgerDb);
   return globalForDb.ledgerDb;
+}
+
+let migrated = false;
+
+function migrate(db: LedgerDb) {
+  if (migrated) return;
+  const columns = db.prepare("PRAGMA table_info(users)").all() as Array<{ name: string }>;
+  if (!columns.some((column) => column.name === "is_staff")) {
+    db.exec("ALTER TABLE users ADD COLUMN is_staff INTEGER NOT NULL DEFAULT 0");
+  }
+  const staff = process.env.STAFF_EMAIL?.trim().toLowerCase();
+  if (staff) db.prepare("UPDATE users SET is_staff = 1 WHERE email = ?").run(staff);
+  migrated = true;
 }
 
 export function closeDb() {
   globalForDb.ledgerDb?.close();
   globalForDb.ledgerDb = undefined;
+  migrated = false;
 }
 
 export function transaction<T>(fn: () => T) {

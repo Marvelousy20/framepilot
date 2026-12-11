@@ -26,11 +26,11 @@ async function Projects() {
     <div className="mx-auto grid max-w-5xl gap-10 px-4 py-8 md:px-8">
       <div>
         <h1 className="text-3xl tracking-tight">Projects</h1>
-        <p className="mt-2 max-w-xl text-[15px] text-muted">A project is the record for one episode. Open one when the scope is agreed.</p>
+        <p className="mt-2 max-w-xl text-[15px] text-muted">A project holds one video: the script, the voiceover, the guide, the footage and the review.</p>
       </div>
       {projects.length === 0 ? (
         <EmptyState title="No projects yet.">
-          Create the first one with the episode title. The sample cities film is not stored here.
+          Create the first one with the video’s title. The script and the voiceover are added inside the project.
         </EmptyState>
       ) : (
         <ul className="divide-y divide-border border-y border-border">
@@ -49,7 +49,7 @@ async function Projects() {
       )}
       <ActionForm action={createProjectAction} submit="Create project">
         <label className="block text-[14px] font-medium" htmlFor="title">
-          Episode title
+          Project title
           <input id="title" name="title" required className="field mt-2" />
         </label>
       </ActionForm>

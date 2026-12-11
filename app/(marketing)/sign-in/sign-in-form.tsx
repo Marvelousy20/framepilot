@@ -17,7 +17,9 @@ export function SignInForm({ nextPath }: { nextPath: string }) {
       <label className="text-[14px]" htmlFor="password">Password
         <input id="password" name="password" type="password" autoComplete="current-password" required className="field mt-2" />
       </label>
-      <Button type="submit" disabled={pending}>{pending ? "Checking" : "Sign in"}</Button>
+      <div>
+        <Button type="submit" disabled={pending}>{pending ? "Checking" : "Sign in"}</Button>
+      </div>
     </form>
   );
 }

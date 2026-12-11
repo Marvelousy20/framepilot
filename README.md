@@ -1,6 +1,6 @@
 # scenefloww
 
-Production workspace for documentary teams. Public pages explain the managed pilot. The workspace keeps scripts, voiceover files, guides, asset decisions, reviews and deliveries for people who have been invited.
+Workspace for documentary videos. Public pages describe the software. An account holds scripts, voiceover files, guides, asset decisions, reviews and deliveries. Billing is not connected, and this release does not call a model.
 
 ## Run
 
@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-Set `STAFF_EMAIL` and `STAFF_PASSWORD` before using sign-in. The first sign-in creates the owner. Project files and the enquiry queue are stored under `data/`, which is not committed.
+Anyone can create an account at `/sign-up`. That account is not a paid plan. Set `STAFF_EMAIL` and `STAFF_PASSWORD` before the first sign-in if the operator account should be able to read the message queue. Project files and contact records are stored under `data/`, which is not committed.
 
 ## Checks
 

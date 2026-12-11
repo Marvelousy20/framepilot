@@ -27,7 +27,7 @@ export async function currentUser() {
 
 export async function requireUser() {
   const user = await currentUser();
-  if (!user) redirect("/staff/sign-in");
+  if (!user) redirect("/sign-in");
   return user;
 }
 

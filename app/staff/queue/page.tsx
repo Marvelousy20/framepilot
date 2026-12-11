@@ -10,7 +10,7 @@ import { requireUser } from "@/lib/session";
 import Link from "next/link";
 
 export const instant = false;
-export const metadata: Metadata = { title: "Intake queue", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Messages", robots: { index: false, follow: false } };
 
 export default function QueuePage() {
   return (
@@ -28,7 +28,7 @@ async function Queue() {
   return (
     <main id="main" className="mx-auto max-w-5xl px-4 py-8">
       <p className="text-[14px]"><Link href="/app/projects">Back to projects</Link></p>
-      <h1 className="mt-4 text-3xl tracking-tight">Intake queue</h1>
+      <h1 className="mt-4 text-3xl tracking-tight">Messages</h1>
       <p className="mt-2 text-[15px] text-muted">These rows are the messages for {brand.email}. They are stored on this server. This server does not relay them to a mailbox, so the queue is where they are read. Deleting a row removes it.</p>
       <h2 className="mt-10 text-xl">Project requests</h2>
       <ul className="mt-4 space-y-6">

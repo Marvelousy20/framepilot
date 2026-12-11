@@ -15,7 +15,7 @@ export function ContactForm() {
     name: "",
     email: "",
     organisation: "",
-    category: "project",
+    category: "product",
     subject: "",
     message: "",
   });

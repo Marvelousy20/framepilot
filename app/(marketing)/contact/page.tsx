@@ -5,26 +5,32 @@ import { Container } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Write to ${brand.name} at ${brand.email} about a project, the workspace, support or a partnership.`,
+  description: `Write to ${brand.name} at ${brand.email} about the product, billing, support or a partnership.`,
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <Container className="grid gap-12 py-16 md:grid-cols-12 md:py-28">
-      <div className="md:col-span-5">
+    <Container className="py-16 md:py-28">
+      <div className="max-w-3xl">
         <p className="font-mono text-[12px] text-muted">Contact</p>
-        <h1 className="mt-4 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.05] tracking-tight">The form is the inbox.</h1>
-        <div className="mt-6 space-y-4 text-muted">
-          <p>
-            Write to <a className="text-foreground underline decoration-border underline-offset-4" href={`mailto:${brand.email}`}>{brand.email}</a>, or use the form. Messages are kept for that address, and a person there replies to the email you give. Use either path for a project, the workspace, support, or a partnership.
-          </p>
-          <p>There is no public telephone number, street address, or social account on this site. The form does not promise how soon a reply arrives.</p>
-          <p>For a new episode, the start form is the better path. It asks for runtime, script and voiceover readiness so the scope can be specific.</p>
-        </div>
+        <h1 className="mt-4 text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">Send a message.</h1>
+        <p className="mt-6 text-lg leading-8 text-muted">
+          Write to{" "}
+          <a className="break-all text-foreground underline decoration-border underline-offset-4" href={`mailto:${brand.email}`}>
+            {brand.email}
+          </a>
+          , or use the form. Messages are stored so they can be read for that address. The site does not hand the form to a mail provider. A person replies to the email you give.
+        </p>
       </div>
-      <div className="md:col-span-6 md:col-start-7">
-        <ContactForm />
+      <div className="mt-14 grid items-start gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div className="min-w-0 space-y-4 text-muted lg:col-span-4">
+          <p>There is no public telephone number, street address, or social account on this site. The form does not promise how soon a reply arrives.</p>
+          <p>For an account, use Get started. The form is for a question about the product, billing, support, or a partnership.</p>
+        </div>
+        <div className="min-w-0 lg:col-span-7 lg:col-start-6">
+          <ContactForm />
+        </div>
       </div>
     </Container>
   );
