@@ -5,7 +5,7 @@ import { LegalDocument } from "@/components/marketing/legal-document";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: `How ${brand.name} stores accounts, contact messages, project files, sessions and theme preferences.`,
+  description: `How ${brand.name} stores accounts, contact messages, video topics, older project files, sessions and theme preferences.`,
   alternates: { canonical: "/privacy" },
 };
 
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalDocument
       title="Privacy"
-      intro="This page describes the information the public site and the workspace handle today, including accounts, project files and the fact that no payment provider or model is connected."
+      intro="This page describes the information the public site and a signed-in account handle today, including video topics, older project files, and the fact that no payment provider or model is connected."
       sections={privacySections}
     />
   );

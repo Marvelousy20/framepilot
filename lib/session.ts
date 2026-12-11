@@ -48,5 +48,5 @@ export async function signOut() {
 
 export function safeNext(value: string) {
   if (value.startsWith("/app") || value.startsWith("/staff/queue")) return value;
-  return "/app/projects";
+  return "/app/videos";
 }

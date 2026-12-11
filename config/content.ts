@@ -1,152 +1,132 @@
 import { brand } from "./brand";
-import { billingConfig, notInThisRelease, sharedWorkspace } from "./plans";
+import { narration } from "./production";
+import { billingConfig, notInThisRelease, plannedProduction } from "./plans";
 
-export const problems = [
-  ["Script", "Written in a document the timeline cannot see."],
-  ["Voiceover", "Sent as an audio file with no locked relationship to the words."],
-  ["Footage", "Links kept in a spreadsheet that drifts when the opening changes."],
-  ["Instructions", "Passed in a message, with no timecode and no version."],
+export const audiences = [
+  ["Documentary YouTubers", "A topic becomes a film without a separate editor, a shot spreadsheet, or a folder of notes."],
+  ["Faceless channels", "The narration, the pictures and the cut are produced from the idea, then you redirect them."],
+  ["Educational creators", "The script stays tied to sources. A claim without a source is not treated as checked."],
+  ["Digital storytellers", "You keep the creative decisions. The production work is the engine’s."],
+  ["Production teams", "Several videos can move through the same path, from topic to a file you can download."],
 ] as const;
 
 export const capabilities = [
   {
     index: "01",
-    title: "A project for each video",
-    body: "Open a project and keep the script, voiceover, visual plan, footage, editing notes and reviews together.",
+    title: "Research and the script",
+    body: "From the topic, the engine is meant to gather sources, separate checked facts from open questions, and write a narration near the word count you asked for. You can edit it and approve it.",
   },
   {
     index: "02",
-    title: "A script with versions",
-    body: "Paste the script. Lock the version the edit should follow. A revision copies that text into a new version and leaves the earlier one in place.",
+    title: "Narration",
+    body: "A chosen voice reads the approved script, or you supply the read. The audio, not a guess, sets the timeline.",
   },
   {
     index: "03",
-    title: "A voiceover file on that script",
-    body: "Upload the recorded narration. It is stored against the locked script. This release does not transcribe it or write word timings.",
+    title: "Footage that matches the line",
+    body: "Each beat should show the person, place or thing the line names. A source and its terms stay with the shot. A public file is not treated as cleared.",
   },
   {
     index: "04",
-    title: "A visual guide you edit",
-    body: "Each beat is a row: in and out, the words it covers, the shot, the duration, the instruction, and the asset you selected. You write and change the row.",
+    title: "A first cut",
+    body: "Shots are timed to the narration, with chapter cards and transitions, so you are watching a video rather than filling a spreadsheet.",
   },
   {
     index: "05",
-    title: "Footage with a source note",
-    body: "Upload a file or save a link. Record the provider and the terms you were given. A duplicate file is flagged by its hash. A source note is not permission to use the shot.",
+    title: "Changes in ordinary language",
+    body: "Pause on a moment and say what should change. That part of the cut is revised. Earlier approvals stay put.",
   },
   {
     index: "06",
-    title: "An editor on the same project",
-    body: "Invite an editor. They see the script, narration, guide and footage for that project, and they upload the cut they made in their own editing software.",
-  },
-  {
-    index: "07",
-    title: "Review on the cut that was uploaded",
-    body: "Leave a note at a timecode. It stays on that version. A later cut can record how the note was resolved. Approve the exact version you mean.",
+    title: "A file you can download",
+    body: "After you approve the cut, the render is an MP4. The video is complete only when that file exists. The script, captions and attribution come with it.",
   },
 ] as const;
 
 export const howItWorks = [
   {
     index: "01",
-    title: "Create a project",
-    body: "Name the video. The project is the place its script, voiceover, guide, footage and review will live.",
+    title: "Start with a topic",
+    body: `You enter the subject and how many words the script should be. At ${narration.wordsPerMinute} words a minute, that length is an estimate of the narration. You do not upload a script, a voiceover, or footage to begin.`,
   },
   {
     index: "02",
-    title: "Add the script",
-    body: "Paste the words. Lock a version when those are the words the edit should follow.",
+    title: "Research and script",
+    body: "The engine researches the topic, keeps the sources, and writes the narration, including the opening and the chapters. You edit it, ask for a change, or approve it. A citation is never invented.",
   },
   {
     index: "03",
-    title: "Upload the voiceover",
-    body: "Attach the recording to that script version. Without the file, timings on the guide stay provisional. The app does not align words to audio.",
+    title: "Narration",
+    body: "You pick a documentary voice and hear it, or you upload your own read. The spoken audio is the clock for the pictures.",
   },
   {
     index: "04",
-    title: "Write the visual plan",
-    body: "Add a row for each beat. Set the start and end, the narration excerpt, the shot, and the instruction for the editor. Change any row yourself.",
+    title: "Pictures and the first cut",
+    body: "The line is matched to a clip, a photograph, a map or a graphic that belongs to it. The first cut is assembled for you, with the source of each shot recorded.",
   },
   {
     index: "05",
-    title: "Organise the footage",
-    body: "Add the files and links you will actually use. Keep the source and the stated terms on the asset. Choose what goes on a row. Nothing here clears a licence.",
+    title: "Direct the cut",
+    body: "You watch the preview and say what to change at that moment: a different shot, a longer hold, a quieter music bed. The revision is another version, not a silent overwrite.",
   },
   {
     index: "06",
-    title: "Invite the editor",
-    body: "Add the person who cuts. They work in the software they already use. The workspace is the handoff, not the edit.",
-  },
-  {
-    index: "07",
-    title: "Review and export",
-    body: "Watch the uploaded version, write notes at timecodes, and approve that version. Export the guide. Download the file they uploaded. You publish.",
-  },
-] as const;
-
-export const benefits = [
-  {
-    title: "For the person publishing",
-    body: "The sentence, the read, the shot and the note sit in one project. When the opening changes, the old note still points at the old cut.",
-  },
-  {
-    title: "For the editor",
-    body: "The approved script, the voiceover, the guide and the footage are on the project. Instructions are on a row, not in a thread that has lost its place.",
+    title: "Render and download",
+    body: "When you approve it, the finished MP4 is rendered. You download the video, the script, the captions and the attribution. Nothing is marked complete before that file is actually there.",
   },
 ] as const;
 
 export const faqs = [
   {
-    question: "Does this generate the video?",
+    question: "Do I need a script, a voiceover, or footage to start?",
     answer:
-      "No. The picture is edited by a person in their existing editing software. The workspace keeps the script, the timings, the sources and the approvals so the edit has a record.",
+      "No. The start is a topic and a target word count. The narration length is estimated from that count. You are not asked to upload a script, a recording, or clips.",
   },
   {
-    question: "Will it analyse my script or line up the voiceover?",
+    question: "Will I get a video file from this server today?",
     answer:
-      "No. This release does not call a model and does not transcribe audio. You paste the script, upload the recording, and write the guide rows. Word-level alignment is not available.",
+      "No. Saving a video stores the topic and the word count. Research, narration, footage search, assembly and rendering are not connected, so no script and no media file are produced.",
   },
   {
-    question: "Will the footage be cleared for me?",
+    question: "How long will the video be?",
+    answer: `The estimate uses ${narration.wordsPerMinute} words a minute of narration. It is a guide to the spoken length, not the duration of a rendered file. A script can be between ${narration.minWords} and ${narration.maxWords} words.`,
+  },
+  {
+    question: "Are the facts checked?",
     answer:
-      "No. The workspace can store where a shot came from and what a person decided. Evidence recorded is not permission to use it. Unresolved rights block a release until a responsible reviewer replaces the shot or confirms the permission.",
+      "When research runs, sources stay with the claims, and an unsupported line is not presented as verified. This server does not research, so it does not write citations.",
   },
   {
-    question: "What does a subscription cost, and can I pay on this site?",
-    answer: `The planned prices are Starter $19 a month, Creator $49 a month, and Studio $99 a month. Annual billing is ${billingConfig.annualMonthsCharged} times the monthly price, paid once. This site does not take payment. Creating an account does not start a plan and does not charge you.`,
-  },
-  {
-    question: "What do I get when I create an account?",
+    question: "Is the footage cleared?",
     answer:
-      "A workspace you can sign in to. You can create a project, store a script and a voiceover, write a guide, keep footage notes, invite an editor, review a cut and export the guide. The account is not marked Starter, Creator or Studio.",
+      "No. A source record is not a licence, and a public clip is not assumed to be cleared for the video. This server does not fetch footage.",
   },
   {
-    question: "Where do review notes go?",
-    answer:
-      "On the cut version they were written against, at a timecode. A later cut can record how the note was resolved. It does not rewrite the earlier timestamp.",
+    question: "What does a subscription include, and can I pay here?",
+    answer: `The planned prices are Starter $19 a month, Creator $49 a month, and Studio $99 a month. Annual billing is ${billingConfig.annualMonthsCharged} times the monthly price, paid once. Allowances are a number of videos, a word cap, a render size and revision passes. This site does not take payment, and starting a video does not spend a credit.`,
   },
   {
-    question: "Is this a production service?",
-    answer: `${brand.name} is software. It does not write the script, record the narration, edit the picture, or post the video. Those stay with you and the editor you choose.`,
+    question: "Do I bring an editor?",
+    answer: `${brand.name} is the production. You direct it. You do not assemble the timeline or hand the cut to someone else.`,
   },
 ] as const;
 
 export const principles = [
   {
-    title: "The picture answers the sentence",
-    body: "A row should be able to carry the words it sits under. You choose the shot. The software does not invent one.",
+    title: "You bring the idea",
+    body: "The start is a topic and a length. The production work belongs to the engine.",
   },
   {
-    title: "A source note is not a licence",
-    body: "Writing down where a frame came from is a record. Permission to use it is a separate decision, made by a person.",
+    title: "A source is not invented",
+    body: "A claim is only as strong as the source beside it. Nothing here writes a citation that was not retrieved.",
   },
   {
-    title: "The editor keeps the cut",
-    body: "Suggestions, if they are added later, stay suggestions. Approval is a human decision on a named version.",
+    title: "A picture is not a licence",
+    body: "The shot should be the thing the line names. Recording where it came from does not clear it for use.",
   },
   {
-    title: "The project stays with the people on it",
-    body: "A project’s script, narration and footage are for the people added to that project.",
+    title: "Complete means a file",
+    body: "A script, a plan, or a storyboard is not the delivery. The video is complete when the media file has been rendered.",
   },
 ] as const;
 
@@ -155,7 +135,7 @@ export const privacySections = [
     id: "scope",
     title: "What this policy describes",
     paragraphs: [
-      `This policy describes the public website and the private workspace published under the name ${brand.name}, as they operate on ${brand.policyDate}. It is an account of the data the software actually handles. It is not a certification and it does not claim compliance with a named statute.`,
+      `This policy describes the public website and the production account published under the name ${brand.name}, as they operate on ${brand.policyDate}. It is an account of the data the software actually handles. It is not a certification and it does not claim compliance with a named statute.`,
       "The prices on the pricing page are the planned subscription prices. This website does not take payment, does not store a card, and does not start a subscription when you create an account.",
     ],
   },
@@ -163,7 +143,7 @@ export const privacySections = [
     id: "account",
     title: "Accounts",
     paragraphs: [
-      "Creating an account stores your name, email address, a password hash, and the workspace created with the account. Session tokens are stored as hashes. The cookie that holds the raw token is httpOnly.",
+      "Creating an account stores your name, email address, a password hash, and the account that holds your videos. Session tokens are stored as hashes. The cookie that holds the raw token is httpOnly.",
       "Signing up does not place the account on Starter, Creator or Studio. No payment provider is connected, so no card number, billing address or payment receipt is collected.",
     ],
   },
@@ -178,9 +158,9 @@ export const privacySections = [
   },
   {
     id: "workspace",
-    title: "Project material",
+    title: "Videos",
     paragraphs: [
-      "A project can store a brief, script versions, claims and the sources you type, voiceover files, transcripts you paste, visual-guide rows, an asset ledger, cut files, timestamped notes, approvals and delivery files. Access is limited to people added to that project. A person who is not a member receives the same response as if the project did not exist.",
+      "Starting a video stores the topic, the target word count, the narration speed used for the estimate, the estimated length, and the status. The status saved today is that the idea was recorded. No script, narration, footage or video file is generated from it. Older records on this server may still hold scripts, voice files and cuts from the previous production record. Those files stay limited to the people on that record.",
       "Files are stored on the server that hosts this deployment, under an internal id, and are served only through a short-lived link checked against the signed-in member. There is no public media bucket.",
       `Uploads through this server are limited to ${billingConfig.uploadLimitMb} MB. Duration, frame rate and codec are measured only when ffprobe is installed. If it is not, the file is still stored and hashed, and the project says that inspection did not run.`,
     ],
@@ -189,8 +169,8 @@ export const privacySections = [
     id: "ai",
     title: "Models and training",
     paragraphs: [
-      "This release does not send account details, enquiry text, scripts, narration, footage or notes to a model provider. It does not analyse a script, align a voiceover, or suggest a shot. It does not use customer material to train a model.",
-      "If a transcription or language-model provider is connected later, this page will name the provider, and will say whether that provider may retain inputs, before any project material is sent.",
+      "This release does not send the topic, account details, or contact messages to a model, a voice provider, a footage provider, or a renderer. It does not research the topic. It does not use customer material to train a model.",
+      "If a research, voice, footage or render provider is connected later, this page will name it, and will say whether it may retain inputs, before a topic is sent.",
     ],
   },
   {
@@ -231,7 +211,7 @@ export const privacySections = [
     title: "Access, correction and deletion requests",
     paragraphs: [
       `Write to ${brand.email}, or use the contact form. Include the message reference if you have one, and say whether you want a copy, a correction or deletion.`,
-      "Workspace members can correct project text they are allowed to edit. Password resets for an invited person are issued by the workspace owner as a new temporary password.",
+      "People on an older production record can correct text they are allowed to edit. Password resets for an invited person are issued by the account owner as a new temporary password.",
     ],
   },
   {
@@ -248,17 +228,17 @@ export const termsSections = [
     id: "site",
     title: "This website",
     paragraphs: [
-      `${brand.name} is software for making a documentary video: a workspace for the script, voiceover, visual plan, footage, editing notes and reviews. It is not a production service, and it does not edit or publish the video for you.`,
-      "The public pages explain the workspace and the planned subscription prices. The workspace, once you have an account, keeps versions of the script, voiceover, guide, sources, reviews and delivery files.",
+      `${brand.name} is an AI production engine for documentary videos. You start with a topic and a word count. The intended result is a rendered video you direct, not a shot list for an editor you hire.`,
+      "On this server, starting a video stores that idea and an estimated narration length. It does not research, narrate, fetch footage, assemble a timeline, or render a file.",
     ],
   },
   {
     id: "account",
     title: "Accounts are not subscriptions",
     paragraphs: [
-      "Creating an account opens a workspace and signs you in. It does not create a contract to pay, reserve a plan, or incur a fee.",
+      "Creating an account signs you in and gives you a place to start videos. It does not create a contract to pay, reserve a plan, or incur a fee.",
       "The planned prices are Starter at $19 a month, Creator at $49 a month, and Studio at $99 a month. Annual billing is planned at ten times the monthly price, paid once. This website does not collect that money. No account is placed on those plans.",
-      "When a payment provider is connected, a subscription will be active only after that provider confirms it. Until then, the workspace you can use is the one described on the features page, and the planned project, people and storage allowances are not applied as a paid plan.",
+      "When a payment provider is connected, a subscription will be active only after that provider confirms it. Until then, planned video, word-count, render and revision allowances are not applied, and starting a video does not spend a credit.",
     ],
   },
   {
@@ -272,8 +252,8 @@ export const termsSections = [
     id: "media",
     title: "Your material",
     paragraphs: [
-      "You keep the rights in the scripts, narration, footage and other material you supply. You grant a limited permission to store that material so the people on the project can do the work.",
-      "You are responsible for having the rights you say you have. The workspace does not grant those rights, and it does not promise that a clip is cleared because a source was written down.",
+      "You keep the rights in scripts, narration, footage and other material you supply. You grant a limited permission to store that material so a production on your account can use it. This server does not fetch footage.",
+      "You are responsible for the rights in material you supply. Recording a source does not clear a clip for use.",
       `Each upload through this server is limited to ${billingConfig.uploadLimitMb} MB.`,
     ],
   },
@@ -281,8 +261,8 @@ export const termsSections = [
     id: "approvals",
     title: "Approvals and versions",
     paragraphs: [
-      "A person with permission approves an exact cut. Notes stay on the version they were written on. A later version can record a resolution. It does not move the original timecode.",
-      "Locked scripts, voiceovers, guides and cuts are kept. A replacement script creates a new version. Approvals that depended on the previous version remain on that version and are marked so the new version can be approved again.",
+      "When a cut exists, an approval applies to that version. A later revision keeps the earlier version so it can be compared and restored.",
+      "On this server, a new video has no script, narration, footage or cut to approve. Older records may still hold locked scripts, voiceovers, guides and cuts. A replacement on those records creates a new version, and approvals stay on the version they were given.",
     ],
   },
   {
@@ -290,15 +270,15 @@ export const termsSections = [
     title: "What the software does not decide",
     paragraphs: [
       ...notInThisRelease.slice(0, 3),
-      "The workspace listed here is the one that runs: you enter the script, the guide and the source notes. A person approves a cut.",
+      "The production path on this server ends when the topic and the estimated narration length are saved.",
     ],
   },
   {
     id: "delivery",
     title: "Editing and publication",
     paragraphs: [
-      "The edit is made in existing editing software. This website is not a nonlinear editor and it does not render a finished documentary.",
-      "You can export the guide and download files that were uploaded to the project. You publish. Nothing here posts to YouTube or any other platform.",
+      "The intended delivery is a rendered MP4, the script, captions and an attribution record. On this server that file is not produced. A video is not marked complete until a media file has been generated and checked.",
+      "Nothing here posts to YouTube or any other platform. Older records can still export a guide and download files that were uploaded to them.",
       "A file’s name, size and hash can be recorded without a guarantee of its codec or duration, unless the server has actually inspected it. The project states when inspection did not run.",
     ],
   },
@@ -311,17 +291,17 @@ export const termsSections = [
   },
   {
     id: "included",
-    title: "The workspace the plans describe",
+    title: "What the plans describe",
     paragraphs: [
-      `Every planned plan describes the same workspace: ${sharedWorkspace.join("; ")}.`,
-      "The plans differ in the number of projects, people and storage they are intended to include. Those limits are not enforced while billing is disconnected, and an account is not described as being on a plan.",
+      `Every planned plan describes the same production: ${plannedProduction.join("; ")}.`,
+      "The plans differ in videos per month, the word cap, the render size and the revision passes. Those allowances are not enforced while billing and rendering are disconnected, and an account is not described as being on a plan.",
     ],
   },
   {
     id: "liability",
     title: "Availability and liability",
     paragraphs: [
-      "The public site and the workspace are offered so you can read about the product, send a message, create an account, and keep a production record. Availability is not warranted. These terms do not set a damages figure.",
+      "The public site and the account are offered so you can read about the product, send a message, create an account, and save a video topic. Availability is not warranted. These terms do not set a damages figure.",
     ],
   },
   {

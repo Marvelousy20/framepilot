@@ -8,7 +8,7 @@ export const primaryNav = [
 
 export const footerNav = [
   ...primaryNav,
-  { href: "/sign-up", label: "Get started" },
+  { href: "/sign-up?next=/app/videos/new", label: "Create a video" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ] as const;

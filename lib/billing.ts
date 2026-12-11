@@ -51,10 +51,10 @@ export function assertProjectCapacity(workspaceId: string) {
   }
   if (access.mode !== "subscribed") return;
   const count = Number(
-    one<{ c: number }>("SELECT COUNT(*) AS c FROM projects WHERE workspace_id = ?", workspaceId)?.c ?? 0,
+    one<{ c: number }>("SELECT COUNT(*) AS c FROM productions WHERE workspace_id = ?", workspaceId)?.c ?? 0,
   );
-  if (count >= access.plan.limits.projects) {
-    throw new ActionError(`${access.plan.name} includes ${access.plan.limits.projects} projects.`);
+  if (count >= access.plan.limits.videosPerMonth) {
+    throw new ActionError(`${access.plan.name} includes ${access.plan.limits.videosPerMonth} videos a month once billing is active.`);
   }
 }
 
@@ -62,13 +62,6 @@ export function assertCollaboratorCapacity(workspaceId: string) {
   const access = accessForWorkspace(workspaceId);
   if (access.mode === "unsubscribed") {
     throw new ActionError("This workspace has no active subscription.");
-  }
-  if (access.mode !== "subscribed") return;
-  const count = Number(
-    one<{ c: number }>("SELECT COUNT(*) AS c FROM memberships WHERE workspace_id = ?", workspaceId)?.c ?? 0,
-  );
-  if (count >= access.plan.limits.collaborators) {
-    throw new ActionError(`${access.plan.name} includes ${access.plan.limits.collaborators} people in the workspace.`);
   }
 }
 

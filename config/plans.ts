@@ -11,22 +11,22 @@ export const plans = [
     id: "starter",
     name: "Starter",
     monthlyUsd: 19,
-    summary: "For an individual documentary creator.",
-    limits: { projects: 3, collaborators: 2, storageGb: 5 },
+    summary: "For a creator trying the production on a short documentary.",
+    limits: { videosPerMonth: 2, maxWords: 800, render: "1080p", revisions: 2 },
   },
   {
     id: "creator",
     name: "Creator",
     monthlyUsd: 49,
     summary: "For a channel publishing documentary videos on a regular schedule.",
-    limits: { projects: 15, collaborators: 5, storageGb: 50 },
+    limits: { videosPerMonth: 8, maxWords: 1600, render: "1440p", revisions: 6 },
   },
   {
     id: "studio",
     name: "Studio",
     monthlyUsd: 99,
-    summary: "For a small team sharing projects.",
-    limits: { projects: 50, collaborators: 15, storageGb: 200 },
+    summary: "For a small team producing several documentaries.",
+    limits: { videosPerMonth: 20, maxWords: 2200, render: "1440p", revisions: 12 },
   },
 ] as const;
 
@@ -42,19 +42,17 @@ export function formatUsd(amount: number) {
   return `$${amount}`;
 }
 
-export const sharedWorkspace = [
-  "Script versions, with a lock on the version the edit follows",
-  "A voiceover file stored against that script version",
-  "A visual guide you write and edit, row by row",
-  "Footage files and source links, with the licence note you enter",
-  "An editor invited onto the project",
-  "Timestamped notes on a specific cut, and approval of that cut",
-  "Export of the guide, and download of files uploaded to the project",
+export const plannedProduction = [
+  "Research and a script, with sources kept beside the claims",
+  "Narration from a chosen voice, or a voiceover you upload",
+  "Footage matched to what the narration actually names",
+  "A first cut you can redirect in ordinary language",
+  "A rendered MP4, plus the script, captions and attribution, once that file exists",
 ] as const;
 
 export const notInThisRelease = [
-  "A model is not connected. The workspace does not analyse a script, align a voiceover, or suggest footage.",
-  "There is no browser video editor, and the workspace does not render a documentary.",
-  "Writing down a source is not a licence. The software does not clear footage.",
-  "This site does not take payment. Creating an account does not start a subscription.",
+  "Research, script generation, narration, footage search, assembly and rendering are not connected. Saving a video stores the topic and the word count. It does not produce a script, an audio file, or a video.",
+  "No source is fetched and no citation is written, because no research runs.",
+  "A clip being public is not a licence. This server does not fetch footage.",
+  "This site does not take payment. Creating an account or a video does not start a subscription or spend a credit.",
 ] as const;

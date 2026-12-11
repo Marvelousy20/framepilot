@@ -12,7 +12,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<p className="p-8 text-muted">Loading the workspace…</p>}>
+    <Suspense fallback={<p className="p-8 text-muted">Loading…</p>}>
       <Shell>{children}</Shell>
     </Suspense>
   );
@@ -24,13 +24,16 @@ async function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-background">
       <header className="flex flex-wrap items-center gap-4 border-b border-border px-4 py-3 md:px-6">
-        <Link href="/app/projects" className="mr-auto">
+        <Link href="/app" className="mr-auto">
           <Wordmark />
         </Link>
-        <nav aria-label="Workspace" className="flex items-center gap-4 text-[14px]">
-          <Link href="/app/projects">Projects</Link>
+        <nav aria-label="Account" className="flex flex-wrap items-center gap-4 text-[14px]">
+          <Link href="/app">Overview</Link>
+          <Link href="/app/videos">My videos</Link>
+          <Link href="/app/videos/new">Create video</Link>
+          <Link href="/app/billing">Billing</Link>
+          <Link href="/app/settings">Settings</Link>
           {queue ? <Link href="/staff/queue">Messages</Link> : null}
-          <Link href="/app/settings">Account</Link>
         </nav>
         <ThemeToggle />
         <p className="hidden text-[13px] text-muted lg:block">{user.email}</p>

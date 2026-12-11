@@ -328,6 +328,18 @@ CREATE TABLE IF NOT EXISTS audit_events (
   target_id TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS productions (
+  id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  topic TEXT NOT NULL,
+  word_count INTEGER NOT NULL,
+  words_per_minute INTEGER NOT NULL,
+  estimated_ms INTEGER NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS subscriptions (
   id TEXT PRIMARY KEY,
   workspace_id TEXT NOT NULL UNIQUE REFERENCES workspaces(id) ON DELETE CASCADE,
@@ -365,6 +377,18 @@ function migrate(db: LedgerDb) {
   if (!columns.some((column) => column.name === "is_staff")) {
     db.exec("ALTER TABLE users ADD COLUMN is_staff INTEGER NOT NULL DEFAULT 0");
   }
+  db.exec(`CREATE TABLE IF NOT EXISTS productions (
+    id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id),
+    topic TEXT NOT NULL,
+    word_count INTEGER NOT NULL,
+    words_per_minute INTEGER NOT NULL,
+    estimated_ms INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`);
   const staff = process.env.STAFF_EMAIL?.trim().toLowerCase();
   if (staff) db.prepare("UPDATE users SET is_staff = 1 WHERE email = ?").run(staff);
   migrated = true;

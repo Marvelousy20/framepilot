@@ -24,16 +24,16 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
           <ThemeToggle />
         </div>
         {signedIn ? (
-          <Link href="/app/projects" className="hidden text-[14px] lg:inline">
-            Workspace
+          <Link href="/app/videos" className="hidden text-[14px] lg:inline">
+            My videos
           </Link>
         ) : (
           <Link href="/sign-in" className="hidden text-[14px] lg:inline">
             Sign in
           </Link>
         )}
-        <Button href={signedIn ? "/app/projects" : "/sign-up"} className="hidden sm:inline-flex">
-          {signedIn ? "Open workspace" : "Get started"} <Arrow />
+        <Button href={signedIn ? "/app/videos/new" : "/sign-up?next=/app/videos/new"} className="hidden sm:inline-flex">
+          Create your first video <Arrow />
         </Button>
         <MobileMenu signedIn={signedIn} />
       </div>
@@ -89,11 +89,11 @@ function MobileMenu({ signedIn }: { signedIn: boolean }) {
           <ThemeToggle />
         </div>
         <div className="mt-6 flex flex-col gap-3">
-          <Link href={signedIn ? "/app/projects" : "/sign-in"} onClick={() => setOpen(false)}>
-            {signedIn ? "Workspace" : "Sign in"}
+          <Link href={signedIn ? "/app/videos" : "/sign-in"} onClick={() => setOpen(false)}>
+            {signedIn ? "My videos" : "Sign in"}
           </Link>
-          <Button href={signedIn ? "/app/projects" : "/sign-up"} className="w-full">
-            {signedIn ? "Open workspace" : "Get started"} <Arrow />
+          <Button href={signedIn ? "/app/videos/new" : "/sign-up?next=/app/videos/new"} className="w-full">
+            Create your first video <Arrow />
           </Button>
         </div>
       </div>
@@ -108,7 +108,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Wordmark />
           <p className="mt-4 max-w-sm text-[14px] leading-6 text-muted">
-            A workspace for documentary videos. The edit stays in your editing software. You publish.
+            AI video production for documentary creators. This server saves a topic. It does not render a file.
           </p>
           <p className="mt-3">
             <a className="text-[14px] text-foreground underline decoration-border underline-offset-4" href={`mailto:${brand.email}`}>

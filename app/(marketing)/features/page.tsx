@@ -6,7 +6,7 @@ import { Arrow, Button, Container, SectionHeading } from "@/components/ui/primit
 
 export const metadata: Metadata = {
   title: "Features",
-  description: `What the ${brand.name} workspace does today: script versions, voiceover files, a visual guide, footage notes, editor access, review and export.`,
+  description: `What ${brand.name} is built to produce: research, narration, matched footage, a first cut, revisions, and a rendered video.`,
   alternates: { canonical: "/features" },
 };
 
@@ -15,10 +15,10 @@ export default function FeaturesPage() {
     <Container className="py-16 md:py-28">
       <p className="font-mono text-[12px] text-muted">Features</p>
       <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
-        The record for one documentary video.
+        An AI production team for a documentary.
       </h1>
       <p className="mt-6 max-w-[62ch] text-lg leading-8 text-muted">
-        These are the parts of the workspace that run. Each one is something you can open after you create an account.
+        You bring a topic. The engine is meant to take it through research, narration, pictures, a cut, and a file you can download.
       </p>
       <div className="mt-16 grid gap-12">
         {capabilities.map((item) => (
@@ -32,8 +32,8 @@ export default function FeaturesPage() {
         ))}
       </div>
       <div className="mt-20 max-w-3xl">
-        <SectionHeading title="Not in this release">
-          The public site only describes what you can do now.
+        <SectionHeading title="What this server does now">
+          The path above is the product. These limits are what this deployment actually does.
         </SectionHeading>
         <ul className="mt-8 space-y-3">
           {notInThisRelease.map((item) => (
@@ -43,8 +43,8 @@ export default function FeaturesPage() {
           ))}
         </ul>
         <div className="mt-10">
-          <Button href="/sign-up">
-            Get started <Arrow />
+          <Button href="/sign-up?next=/app/videos/new">
+            Create your first video <Arrow />
           </Button>
         </div>
       </div>

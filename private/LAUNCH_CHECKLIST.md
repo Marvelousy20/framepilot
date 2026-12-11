@@ -23,8 +23,8 @@ The public privacy policy and terms describe only what the software does today. 
 - Set `NEXT_PUBLIC_SITE_URL` before a public deployment so canonical URLs are not localhost.
 - Uploads are limited to 32 MB and stored on the local disk. There is no private object storage and no resumable upload.
 - ffprobe is not installed here, so duration, frame rate, dimensions and codec are not measured. The interface says so.
-- No transcription provider and no language model are connected. The workspace does not invent timings or citations.
-- Planned prices are published: Starter $19, Creator $49, Studio $99 per month. Annual is ten times the monthly price. No payment provider is implemented. Do not insert a subscription row and treat it as paid. `BILLING_PROVIDER` is ignored until a real adapter exists. Accounts are not on a plan.
+- No transcription provider and no language model are connected. Starting a video does not invent a script, a citation, timings, or a file.
+- Planned prices are published: Starter $19, Creator $49, Studio $99 per month, with video, word-count, render and revision allowances. Annual is ten times the monthly price. No payment provider is implemented. Do not insert a subscription row and treat it as paid. `BILLING_PROVIDER` is ignored until a real adapter exists. Accounts are not on a plan. Starting a video does not research, narrate, fetch footage, or render.
 - Passwords are hashed with scrypt. Session tokens are stored as hashes. Media links expire after 15 minutes and can be refreshed by a project member.
 - SQLite is a single-server store. It is not a substitute for hosted Postgres, backups, or a worker queue.
 - Do not upload private channel material, including any uncleared Fortune Trail footage. The public site does not present a sample film.

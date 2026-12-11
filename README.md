@@ -1,6 +1,6 @@
 # scenefloww
 
-Workspace for documentary videos. Public pages describe the software. An account holds scripts, voiceover files, guides, asset decisions, reviews and deliveries. Billing is not connected, and this release does not call a model.
+AI production engine for documentary videos. A video starts with a topic and a word count. This server saves that idea and estimates the narration length. Research, narration, footage and rendering are not connected, and billing does not charge.
 
 ## Run
 

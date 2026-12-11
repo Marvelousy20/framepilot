@@ -6,12 +6,13 @@ import { idleState } from "@/lib/action-state";
 import { useFormFields } from "@/components/forms/fields";
 import { Button, FormField } from "@/components/ui/primitives";
 
-export function SignUpForm() {
+export function SignUpForm({ nextPath }: { nextPath: string }) {
   const [state, action, pending] = useActionState(signUpAction, idleState);
   const { bind } = useFormFields({ name: "", email: "", password: "", passwordConfirm: "" });
   const errors = state.errors ?? {};
   return (
     <form action={action} className="grid gap-5">
+      <input type="hidden" name="next" value={nextPath} />
       {state.formError ? <p role="alert" className="text-[14px] text-danger">{state.formError}</p> : null}
       <FormField label="Name" name="name" error={errors.name}>
         <input {...bind("name")} required autoComplete="name" aria-invalid={Boolean(errors.name)} className="field" />

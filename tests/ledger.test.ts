@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { estimateNarrationMs, formatSpokenLength } from "../config/production";
 import { assetTone, deriveProjectStatus, guideFlags, releaseBlockers } from "../lib/workflow";
 import { durationMs, formatTimecode, framesToMs, msToFrames, parseTimecode } from "../lib/timecode";
 import { validateContact, validateIntake } from "../lib/validation";
@@ -17,6 +18,13 @@ process.env.STAFF_PASSWORD = "correct-horse";
 
 test.after(() => {
   rmSync(dir, { recursive: true, force: true });
+});
+
+test("narration length is estimated from the word count", () => {
+  assert.equal(estimateNarrationMs(140), 60_000);
+  assert.equal(formatSpokenLength(60_000), "1 min");
+  assert.equal(formatSpokenLength(90_000), "1 min 30 sec");
+  assert.equal(formatSpokenLength(30_000), "30 sec");
 });
 
 test("timecode round-trips frames without cumulative drift", () => {
@@ -149,6 +157,15 @@ test("project record keeps versions, blocks unclear assets, and refuses outsider
   const { canReadQueue } = await import("../lib/authz");
   const { registerAccount } = await import("../lib/accounts");
   const { accessForUser } = await import("../lib/billing");
+  const { createProduction, productionFor } = await import("../lib/productions");
+  const { runResearch, runRender } = await import("../lib/pipeline");
+  assert.equal(runResearch().ok, false);
+  assert.equal(runRender().reason, "not-connected");
+  const videoId = createProduction(owner.id, "How ports reshape a coastline", 700);
+  const video = productionFor(owner.id, videoId);
+  assert.equal(video?.status, "idea");
+  assert.equal(video?.word_count, 700);
+  assert.equal(video?.estimated_ms, estimateNarrationMs(700));
   assert.equal(canReadQueue(owner.id), true);
   assert.equal(accessForUser(owner.id).mode, "billing-offline");
   const member = await registerAccount({
@@ -157,6 +174,7 @@ test("project record keeps versions, blocks unclear assets, and refuses outsider
     password: "long-password",
   });
   assert.equal(canReadQueue(member.id), false);
+  assert.equal(productionFor(member.id, videoId), null);
   assert.equal(accessForUser(member.id).mode, "billing-offline");
   assert.ok(projects.createProject(member.id, "City essay"));
   const projectId = projects.createProject(owner.id, "Midnight station");

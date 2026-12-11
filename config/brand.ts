@@ -1,11 +1,11 @@
 export const brand = {
   name: "scenefloww",
   email: "contact@scenefloww.com",
-  promise: "Your entire video production. In one workspace.",
+  promise: "From a single idea to a finished video.",
   support:
-    "Bring the script, the voiceover, the visual plan, the footage and the editor into one workspace built for documentary creators.",
+    "SceneFloww researches the topic, writes the script, generates narration, finds relevant footage and edits the video. You direct the result.",
   description:
-    "scenefloww is a workspace for documentary videos. A project holds the script, voiceover, visual plan, footage, editing notes and reviews. This release does not generate a video or call a model.",
+    "scenefloww is an AI production engine for documentary videos. You start with a topic and a word count. This server saves that idea and estimates the narration length. It does not research, narrate, or render a file.",
   policyDate: "11 December 2026",
   policyDateIso: "2026-12-11",
 } as const;

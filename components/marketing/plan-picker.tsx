@@ -36,9 +36,9 @@ export function PlanPicker({ plans }: { plans: readonly Plan[] }) {
                 <span className="ml-2 font-sans text-[14px] text-muted">{interval === "month" ? "per month" : "per year"}</span>
               </p>
               <ul className="mt-6 space-y-2 text-[15px]">
-                <li className="border-t border-border py-3">{plan.limits.projects} projects</li>
-                <li className="border-t border-border py-3">{plan.limits.collaborators} people in the workspace</li>
-                <li className="border-t border-border py-3">{plan.limits.storageGb} GB storage, once billing is connected</li>
+                <li className="border-t border-border py-3">{plan.limits.videosPerMonth} videos a month</li>
+                <li className="border-t border-border py-3">Scripts up to {plan.limits.maxWords} words</li>
+                <li className="border-t border-border py-3">{plan.limits.render} render, {plan.limits.revisions} revision passes</li>
               </ul>
             </article>
           );

@@ -26,7 +26,7 @@ export default function ContactPage() {
       <div className="mt-14 grid items-start gap-x-12 gap-y-10 lg:grid-cols-12">
         <div className="min-w-0 space-y-4 text-muted lg:col-span-4">
           <p>There is no public telephone number, street address, or social account on this site. The form does not promise how soon a reply arrives.</p>
-          <p>For an account, use Get started. The form is for a question about the product, billing, support, or a partnership.</p>
+          <p>To start a video, use Create your first video. The form is for a question about the product, billing, support, or a partnership.</p>
         </div>
         <div className="min-w-0 lg:col-span-7 lg:col-start-6">
           <ContactForm />

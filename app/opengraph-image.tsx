@@ -24,7 +24,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", fontSize: 68, lineHeight: 1.02, letterSpacing: "-0.04em", maxWidth: 900 }}>
           {brand.promise}
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#A5A3FF" }}>Workspace for documentary creators</div>
+        <div style={{ display: "flex", fontSize: 24, color: "#A5A3FF" }}>AI video production for documentary creators</div>
       </div>
     ),
     { ...size },

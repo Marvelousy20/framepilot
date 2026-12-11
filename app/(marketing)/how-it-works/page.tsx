@@ -5,7 +5,7 @@ import { Arrow, Button, Container } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: `How a ${brand.name} project moves from a script and a voiceover to a guide, an editor and an approved cut.`,
+  description: `How ${brand.name} takes a topic and a word count through research, narration, footage, a cut and a render.`,
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -14,10 +14,10 @@ export default function HowItWorksPage() {
     <Container className="py-16 md:py-28">
       <p className="font-mono text-[12px] text-muted">How it works</p>
       <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.03em]">
-        From a script and a voiceover to a cut you can approve.
+        From a topic to a video you can direct.
       </h1>
       <p className="mt-6 max-w-[62ch] text-lg leading-8 text-muted">
-        The editor still cuts in their own software. {brand.name} is where the handoff, the versions and the approval live.
+        Six stages. The first one is live: you name the video and its length. The stages after it are the production the engine is for. They do not run on this server yet.
       </p>
       <ol className="mt-16">
         {howItWorks.map((step) => (
@@ -31,8 +31,8 @@ export default function HowItWorksPage() {
         ))}
       </ol>
       <div className="mt-12">
-        <Button href="/sign-up">
-          Get started <Arrow />
+        <Button href="/sign-up?next=/app/videos/new">
+          Create your first video <Arrow />
         </Button>
       </div>
     </Container>

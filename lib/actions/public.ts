@@ -79,7 +79,7 @@ export async function signUpAction(_prev: ActionState = idleState, formData: For
   if (!user) {
     return { status: "error", formError: "The account was created, but sign-in did not complete. Use the sign-in page." };
   }
-  redirect("/app/projects");
+  redirect(safeNext(String(formData.get("next") ?? "")));
 }
 
 export async function signInAction(_prev: ActionState = idleState, formData: FormData): Promise<ActionState> {
